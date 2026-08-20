@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Details Management</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen">
+
+    <div class="container mx-auto px-4 py-8">
+
+        <!-- Header -->
+        <div class="bg-blue-600 text-white rounded-lg p-6 mb-8">
+
+            <h1 class="text-3xl font-bold">
+                Student Details Management System
+            </h1>
+
+            <p class="mt-2">
+                Manage student information easily
+            </p>
+
+        </div>
+
+
+        <!-- Add Student Form -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+
+            <h2 class="text-2xl font-bold mb-6">
+                Add Student
+            </h2>
+
+            <form
+                action="/submit-student"
+                method="POST"
+                class="grid grid-cols-1 md:grid-cols-2 gap-4"
+            >
+
+                <!-- Roll Number -->
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Roll Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="rollNo"
+                        required
+                        class="w-full border rounded px-3 py-2"
+                    >
+                </div>
+
+
+                <!-- Name -->
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="name"
+                        required
+                        class="w-full border rounded px-3 py-2"
+                    >
+                </div>
+
+
+                <!-- Age -->
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Age
+                    </label>
+
+                    <input
+                        type="number"
+                        name="age"
+                        required
+                        class="w-full border rounded px-3 py-2"
+                    >
+                </div>
+
+
+                <!-- Grade -->
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Grade
+                    </label>
+
+                    <select
+                        name="grade"
+                        required
+                        class="w-full border rounded px-3 py-2"
+                    >
+
+                        <option value="">Select Grade</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+
+                    </select>
+                </div>
+
+
+                <!-- Score -->
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Score
+                    </label>
+
+                    <input
+                        type="number"
+                        name="score"
+                        class="w-full border rounded px-3 py-2"
+                    >
+                </div>
+
+
+                <!-- Passed Year -->
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Passed Year
+                    </label>
+
+                    <input
+                        type="number"
+                        name="passedYear"
+                        class="w-full border rounded px-3 py-2"
+                    >
+                </div>
+
+
+                <!-- Feedback -->
+                <div class="md:col-span-2">
+
+                    <label class="block font-semibold mb-1">
+                        Feedback
+                    </label>
+
+                    <textarea
+                        name="feedback"
+                        rows="3"
+                        class="w-full border rounded px-3 py-2"
+                    ></textarea>
+
+                </div>
+
+
+                <!-- Submit -->
+                <div class="md:col-span-2">
+
+                    <button
+                        type="submit"
+                        class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700"
+                    >
+                        Add Student
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- Search -->
+        <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+
+            <h2 class="text-2xl font-bold mb-4">
+                Search Student
+            </h2>
+
+            <form
+                action="/search-student"
+                method="GET"
+                class="flex gap-3"
+            >
+
+                <input
+                    type="text"
+                    name="rollNo"
+                    placeholder="Enter Roll Number"
+                    required
+                    class="flex-1 border rounded px-3 py-2"
+                >
+
+                <button
+                    type="submit"
+                    class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700"
+                >
+                    Search
+                </button>
+
+            </form>
+
+        </div>
+
+
+        <!-- Student Table -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+
+            <h2 class="text-2xl font-bold mb-6">
+                All Students
+            </h2>
+
+            <% if (students.length === 0) { %>
+
+                <p class="text-gray-500">
+                    No students found.
+                </p>
+
+            <% } else { %>
+
+                <div class="overflow-x-auto">
+
+                    <table class="w-full border-collapse">
+
+                        <thead>
+
+                            <tr class="bg-gray-200">
+
+                                <th class="border p-3">
+                                    Roll No
+                                </th>
+
+                                <th class="border p-3">
+                                    Name
+                                </th>
+
+                                <th class="border p-3">
+                                    Age
+                                </th>
+
+                                <th class="border p-3">
+                                    Grade
+                                </th>
+
+                                <th class="border p-3">
+                                    Score
+                                </th>
+
+                                <th class="border p-3">
+                                    Passed Year
+                                </th>
+
+                                <th class="border p-3">
+                                    Feedback
+                                </th>
+
+                                <th class="border p-3">
+                                    Action
+                                </th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody>
+
+                            <% students.forEach(student => { %>
+
+                                <tr class="hover:bg-gray-50">
+
+                                    <td class="border p-3">
+                                        <%= student.id %>
+                                    </td>
+
+                                    <td class="border p-3">
+                                        <%= student.name %>
+                                    </td>
+
+                                    <td class="border p-3">
+                                        <%= student.age %>
+                                    </td>
+
+                                    <td class="border p-3">
+                                        <%= student.grade %>
+                                    </td>
+
+                                    <td class="border p-3">
+                                        <%= student.score || "N/A" %>
+                                    </td>
+
+                                    <td class="border p-3">
+                                        <%= student.passedYear %>
+                                    </td>
+
+                                    <td class="border p-3">
+                                        <%= student.feedback %>
+                                    </td>
+
+                                    <td class="border p-3">
+
+                                        <form
+                                            action="/delete-student/<%= student.id %>"
+                                            method="POST"
+                                        >
+
+                                            <button
+                                                type="submit"
+                                                class="bg-red-600 text-white px-3 py-1 rounded hover:bg-red-700"
+                                            >
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </td>
+
+                                </tr>
+
+                            <% }); %>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            <% } %>
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
